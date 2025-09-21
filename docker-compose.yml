@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # Servicio de Ollama para modelos LLM
+  ollama:
+    image: ollama/ollama:latest
+    container_name: chatbot-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    restart: unless-stopped
+    # Usar GPU si está disponible (opcional)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # Aplicación Streamlit
+  chatbot-app:
+    build: .
+    container_name: chatbot-app
+    ports:
+      - "8501:8501"
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    depends_on:
+      - ollama
+    restart: unless-stopped
+    volumes:
+      - ./conversations:/app/conversations
+
+  # Script para descargar modelos de Ollama
+  ollama-setup:
+    image: ollama/ollama:latest
+    container_name: chatbot-ollama-setup
+    volumes:
+      - ollama_data:/root/.ollama
+    depends_on:
+      - ollama
+    command: >
+      sh -c "
+        echo 'Esperando que Ollama esté listo...' &&
+        sleep 10 &&
+        echo 'Descargando modelo llama2...' &&
+        ollama pull llama2 &&
+        echo 'Descargando modelo codellama...' &&
+        ollama pull codellama &&
+        echo 'Descargando modelo mistral...' &&
+        ollama pull mistral &&
+        echo 'Modelos descargados correctamente!'
+      "
+    restart: "no"
+
+volumes:
+  ollama_data:
+    driver: local

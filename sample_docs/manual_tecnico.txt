@@ -1,0 +1,177 @@
+MANUAL TÉCNICO - SISTEMA DE GESTIÓN EMPRESARIAL
+
+1. ARQUITECTURA DEL SISTEMA
+
+1.1 Componentes Principales
+- Frontend: React 18 con TypeScript
+- Backend: Node.js con Express
+- Base de Datos: PostgreSQL 14
+- Cache: Redis 6
+- Servidor Web: Nginx
+- Contenedores: Docker
+
+1.2 Infraestructura
+- Servidor de Producción: AWS EC2 t3.large
+- Base de Datos: AWS RDS PostgreSQL
+- Almacenamiento: AWS S3
+- CDN: CloudFront
+- Monitoreo: CloudWatch + Datadog
+
+2. INSTALACIÓN Y CONFIGURACIÓN
+
+2.1 Requisitos del Sistema
+- Node.js 18+
+- PostgreSQL 14+
+- Redis 6+
+- Docker 20+
+- Nginx 1.20+
+
+2.2 Instalación Local
+1. Clonar repositorio: git clone https://github.com/empresa/sistema-gestion.git
+2. Instalar dependencias: npm install
+3. Configurar variables de entorno en .env
+4. Ejecutar migraciones: npm run migrate
+5. Iniciar servicios: docker-compose up -d
+6. Verificar instalación: http://localhost:3000
+
+2.3 Variables de Entorno
+DATABASE_URL=postgresql://user:password@localhost:5432/sistema_gestion
+REDIS_URL=redis://localhost:6379
+JWT_SECRET=tu_jwt_secret_aqui
+API_PORT=3000
+NODE_ENV=development
+
+3. FUNCIONALIDADES PRINCIPALES
+
+3.1 Gestión de Usuarios
+- Registro de nuevos usuarios
+- Autenticación JWT
+- Roles y permisos
+- Perfiles de usuario
+- Recuperación de contraseña
+
+3.2 Gestión de Proyectos
+- Creación de proyectos
+- Asignación de tareas
+- Seguimiento de progreso
+- Reportes de estado
+- Gestión de recursos
+
+3.3 Sistema de Reportes
+- Reportes financieros
+- Reportes de productividad
+- Dashboards interactivos
+- Exportación a PDF/Excel
+- Programación automática
+
+4. API ENDPOINTS
+
+4.1 Autenticación
+POST /api/auth/login
+POST /api/auth/register
+POST /api/auth/refresh
+POST /api/auth/logout
+
+4.2 Usuarios
+GET /api/users
+GET /api/users/:id
+PUT /api/users/:id
+DELETE /api/users/:id
+
+4.3 Proyectos
+GET /api/projects
+POST /api/projects
+GET /api/projects/:id
+PUT /api/projects/:id
+DELETE /api/projects/:id
+
+4.4 Tareas
+GET /api/tasks
+POST /api/tasks
+GET /api/tasks/:id
+PUT /api/tasks/:id
+DELETE /api/tasks/:id
+
+5. BASE DE DATOS
+
+5.1 Esquema Principal
+- users: Información de usuarios
+- projects: Datos de proyectos
+- tasks: Tareas asignadas
+- roles: Roles del sistema
+- permissions: Permisos por rol
+
+5.2 Relaciones
+- users -> projects (1:N)
+- projects -> tasks (1:N)
+- users -> tasks (N:N)
+- roles -> permissions (N:N)
+
+6. SEGURIDAD
+
+6.1 Autenticación
+- JWT tokens con expiración
+- Refresh tokens
+- Rate limiting
+- Validación de entrada
+
+6.2 Autorización
+- Middleware de permisos
+- Roles jerárquicos
+- Validación en frontend y backend
+- Auditoría de acciones
+
+7. MONITOREO Y LOGS
+
+7.1 Métricas
+- Tiempo de respuesta
+- Uso de CPU y memoria
+- Conexiones de base de datos
+- Errores por endpoint
+
+7.2 Logs
+- Logs de aplicación
+- Logs de acceso
+- Logs de errores
+- Logs de auditoría
+
+8. MANTENIMIENTO
+
+8.1 Backup
+- Backup diario de base de datos
+- Backup semanal de archivos
+- Pruebas de restauración mensual
+- Almacenamiento en S3
+
+8.2 Actualizaciones
+- Actualizaciones de seguridad inmediatas
+- Actualizaciones menores semanales
+- Actualizaciones mayores mensuales
+- Ventana de mantenimiento: domingos 2-4 AM
+
+9. SOPORTE TÉCNICO
+
+9.1 Niveles de Soporte
+- Nivel 1: Soporte básico (24/7)
+- Nivel 2: Soporte técnico (8 AM - 8 PM)
+- Nivel 3: Soporte especializado (8 AM - 6 PM)
+
+9.2 Canales de Contacto
+- Email: soporte@empresa.com
+- Teléfono: +1-555-0124
+- Chat en vivo: Disponible en la aplicación
+- Portal de tickets: https://soporte.empresa.com
+
+10. TROUBLESHOOTING
+
+10.1 Problemas Comunes
+- Error de conexión a BD: Verificar variables de entorno
+- Token expirado: Renovar con refresh token
+- Error 500: Revisar logs de aplicación
+- Lento rendimiento: Verificar uso de recursos
+
+10.2 Soluciones
+- Reiniciar servicios: docker-compose restart
+- Limpiar cache: redis-cli FLUSHALL
+- Verificar logs: docker-compose logs -f
+- Contactar soporte: Si persiste el problema
